@@ -160,6 +160,7 @@ fn main() {
         }
     }
     .tooltip("Pipette")
+    .menu_on_primary_click(true)
     .menu(menu(&saved, mac::login_enabled()));
     let events = handle.clone();
     match Tray::new(spec, move |event| {
