@@ -1,0 +1,37 @@
+[package]
+name = "pipette"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "A menu bar color picker for macOS"
+
+[[bin]]
+name = "Pipette"
+path = "src/main.rs"
+
+[dependencies]
+rune = { git = "https://github.com/anomalyco/rune", rev = "80743c753c7a5a1b117fc0976944dda6c903f197" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+objc2 = "0.6"
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSThread", "NSError"] }
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "block2", "objc2-core-foundation", "NSColor", "NSColorSampler", "NSColorSpace"] }
+objc2-service-management = { version = "0.3", default-features = false, features = ["std", "SMAppService", "objc2", "objc2-foundation"] }
+block2 = "0.6"
+
+# Cargo does not inherit [patch.crates-io] from dependencies; keep these on the same URL and rev as `rune`.
+[patch.crates-io]
+wgpu-hal = { git = "https://github.com/anomalyco/rune", rev = "80743c753c7a5a1b117fc0976944dda6c903f197" }
+naga = { git = "https://github.com/anomalyco/rune", rev = "80743c753c7a5a1b117fc0976944dda6c903f197" }
+winit = { git = "https://github.com/anomalyco/rune", rev = "80743c753c7a5a1b117fc0976944dda6c903f197" }
+sctk-adwaita = { git = "https://github.com/anomalyco/rune", rev = "80743c753c7a5a1b117fc0976944dda6c903f197" }
+parley_engine = { git = "https://github.com/anomalyco/rune", rev = "80743c753c7a5a1b117fc0976944dda6c903f197" }
+accesskit_windows = { git = "https://github.com/anomalyco/rune", rev = "80743c753c7a5a1b117fc0976944dda6c903f197" }
+accesskit_atspi_common = { git = "https://github.com/anomalyco/rune", rev = "80743c753c7a5a1b117fc0976944dda6c903f197" }
+accesskit_unix = { git = "https://github.com/anomalyco/rune", rev = "80743c753c7a5a1b117fc0976944dda6c903f197" }
+accesskit_macos = { git = "https://github.com/anomalyco/rune", rev = "80743c753c7a5a1b117fc0976944dda6c903f197" }
+
+[profile.release]
+codegen-units = 16
+incremental = true
+strip = true
