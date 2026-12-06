@@ -1,6 +1,6 @@
 cask "pipette" do
-  version "0.1.0"
-  sha256 "a4eeb43960dd885348c95183ca9a82894797b558323ac7ccfd93ad4e5e09d7b1"
+  version "0.1.1"
+  sha256 "ffcb58b69b9df695d4a71cfc3ae6779d55f3f9fa7c62c981335ad9de1bf0c579"
 
   url "https://github.com/timrekelj/pipette/releases/download/v#{version}/Pipette.zip"
   name "Pipette"
