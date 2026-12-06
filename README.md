@@ -40,7 +40,7 @@ cargo test           # color conversion and persistence tests
 
 Set `SIGN_IDENTITY` to sign with a Developer ID certificate instead of ad-hoc. `./release.sh <version>` signs, notarizes, publishes a GitHub release and updates the Homebrew tap.
 
-`python3 scripts/make_assets.py` regenerates the tray glyph and app icon (needs Pillow).
+`scripts/make_assets.sh` regenerates the tray glyph and app icon from the SVGs in `assets/`.
 
 ## Data
 
