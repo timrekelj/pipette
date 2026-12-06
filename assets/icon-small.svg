@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Pipette app icon, simplified for the 16 and 32 px slots. Same canvas, squircle and palette as
+     icon.svg, with a bolder eyedropper: thick white glass, a wide band of liquid, a big drop and
+     no highlights.
+
+     The eyedropper is drawn in diagonal coordinates: inside its group the first coordinate is
+     s = x + y (across the tool, 1024 on its axis) and the second is d = x - y (along it, growing
+     toward the bulb). Edges sit on multiples of 32, which are pixel corners at 32 px.
+     Render with scripts/make_assets.sh. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <path id="squircle" d="M 383.41,100 L 640.59,100 C 722.19,100 763,100 799.79,112.14 L 806.92,113.89 C 854.88,131.34 892.66,169.12 910.11,217.08 C 924,261 924,301.81 924,383.41 L 924,640.59 C 924,722.19 924,763 911.86,799.79 L 910.11,806.92 C 892.66,854.88 854.88,892.66 806.92,910.11 C 763,924 722.19,924 640.59,924 L 383.41,924 C 301.81,924 261,924 224.21,911.86 L 217.08,910.11 C 169.12,892.66 131.34,854.88 113.89,806.92 C 100,763 100,722.19 100,640.59 L 100,383.41 C 100,301.81 100,261 112.14,224.21 L 113.89,217.08 C 131.34,169.12 169.12,131.34 217.08,113.89 C 261,100 301.81,100 383.41,100 Z"/>
+    <clipPath id="squircle-clip"><use href="#squircle"/></clipPath>
+
+    <linearGradient id="bg" x1="0" y1="100" x2="0" y2="924" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3b2f8f"/>
+      <stop offset="0.55" stop-color="#231a5c"/>
+      <stop offset="1" stop-color="#120d33"/>
+    </linearGradient>
+    <radialGradient id="glow-blue" cx="860" cy="180" r="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3ec8ff" stop-opacity="0.85"/>
+      <stop offset="0.5" stop-color="#3d6bff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#3d4bff" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Weaker than in icon.svg, so the drop keeps its contrast -->
+    <radialGradient id="glow-pink" cx="250" cy="860" r="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b02bb0" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#7a2bd4" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="bulb" x1="864" y1="0" x2="1184" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff8a5c"/>
+      <stop offset="1" stop-color="#f03a70"/>
+    </linearGradient>
+    <linearGradient id="liquid" x1="0" y1="64" x2="0" y2="-288" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffd24a"/>
+      <stop offset="1" stop-color="#ff7a3d"/>
+    </linearGradient>
+    <linearGradient id="drop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb04a"/>
+      <stop offset="1" stop-color="#ff4d7a"/>
+    </linearGradient>
+
+    <filter id="icon-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#000000" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+
+  <use href="#squircle" fill="#1b1447" filter="url(#icon-shadow)"/>
+  <g clip-path="url(#squircle-clip)">
+    <rect x="100" y="100" width="824" height="824" fill="url(#bg)"/>
+    <rect x="100" y="100" width="824" height="824" fill="url(#glow-blue)"/>
+    <rect x="100" y="100" width="824" height="824" fill="url(#glow-pink)"/>
+  </g>
+
+  <!-- Eyedropper -->
+  <g transform="matrix(0.5 0.5 0.5 -0.5 0 0)">
+    <!-- bulb -->
+    <circle cx="1024" cy="416" r="168" fill="url(#bulb)"/>
+    <!-- glass: needle, shoulders, tube -->
+    <path d="M 960,-352 L 1088,-352 L 1088,-320 L 1152,-256 L 1152,224 L 896,224 L 896,-256 L 960,-320 Z" fill="#ffffff" stroke="#ffffff" stroke-width="32" stroke-linejoin="round"/>
+    <!-- liquid -->
+    <path d="M 992,-336 L 1056,-336 L 1056,-304 L 1104,-256 L 1104,64 L 944,64 L 944,-256 L 992,-304 Z" fill="url(#liquid)"/>
+    <!-- collar -->
+    <rect x="800" y="192" width="448" height="128" rx="40" fill="#ffffff"/>
+  </g>
+
+  <!-- Drop -->
+  <path d="M 0,-124 C 26,-58 76,-22 76,34 A 76,76 0 0 1 -76,34 C -76,-22 -26,-58 0,-124 Z" transform="translate(236 800) scale(0.82)" fill="url(#drop)"/>
+</svg>
