@@ -7,7 +7,7 @@ cask "pipette" do
   desc "Menu bar color picker"
   homepage "https://github.com/timrekelj/pipette"
 
-  depends_on macos: ">= :ventura"
+  depends_on macos: :ventura
 
   app "Pipette.app"
 
